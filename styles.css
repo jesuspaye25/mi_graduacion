@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #f8f7f2;
+  --ink: #171717;
+  --gold: #a88916;
+  --gold-light: #c6a94b;
+  --blue: #39738d;
+  --muted: #6b6b66;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px 12px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(214, 207, 185, .18), transparent 34%),
+    radial-gradient(ellipse at 90% 80%, rgba(214, 207, 185, .16), transparent 38%),
+    var(--paper);
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.invitation {
+  width: min(100%, 620px);
+  min-height: 900px;
+  margin: 0 auto;
+  padding: 52px 34px 42px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,.34);
+  border: 1px solid rgba(176, 163, 128, .18);
+  box-shadow: 0 14px 45px rgba(66, 57, 37, .07);
+}
+
+.topline {
+  margin: 0;
+  color: #222;
+  font: 600 13px 'Playfair Display', Georgia, serif;
+  letter-spacing: .34em;
+}
+
+.cap-frame {
+  height: 132px;
+  margin: 17px auto 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cap-frame img {
+  display: block;
+  max-width: 190px;
+  max-height: 128px;
+  object-fit: contain;
+}
+
+.cap-placeholder {
+  font-size: 82px;
+  line-height: 1;
+}
+
+h1 {
+  margin: 4px 0 12px;
+  color: var(--gold);
+  font: 400 clamp(37px, 8vw, 57px)/1.15 'Great Vibes', cursive;
+}
+
+.intro {
+  margin: 12px auto 48px;
+  max-width: 490px;
+  color: #171717;
+  font: italic 500 17px/1.65 'Montserrat', Arial, sans-serif;
+}
+
+.event-date {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 38px;
+}
+
+.date-side {
+  padding: 11px 2px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  color: var(--blue);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.date-side strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.date-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.date-center { color: var(--blue); }
+.date-day {
+  display: block;
+  font: 600 52px/.95 'Playfair Display', Georgia, serif;
+}
+.date-center strong {
+  display: block;
+  margin-top: 5px;
+  font: 600 15px 'Montserrat', sans-serif;
+}
+
+.address {
+  margin: 0 auto 17px;
+  font: 500 15px/1.7 'Montserrat', Arial, sans-serif;
+  letter-spacing: .015em;
+}
+
+.maps-link {
+  display: inline-block;
+  color: #b2d443;
+  text-decoration: none;
+  font: 600 12px 'Montserrat', Arial, sans-serif;
+  letter-spacing: .08em;
+  border-bottom: 1px solid rgba(212,67,67,.35);
+  padding-bottom: 4px;
+}
+.maps-link:hover { color: #a92b2b; }
+
+.countdown-section {
+  margin: 43px auto 0;
+  padding-top: 25px;
+  border-top: 1px solid rgba(168,137,22,.45);
+}
+
+.section-kicker {
+  color: var(--gold);
+  font: 600 10px 'Montserrat', Arial, sans-serif;
+  letter-spacing: .2em;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  max-width: 440px;
+  margin: 17px auto 0;
+}
+
+.count-box {
+  padding: 12px 4px 10px;
+  border: 1px solid rgba(168,137,22,.55);
+  background: rgba(255,255,255,.42);
+}
+
+.count-box strong {
+  display: block;
+  color: var(--blue);
+  font: 600 30px 'Playfair Display', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.count-box span {
+  display: block;
+  margin-top: 4px;
+  color: #65635c;
+  font: 500 9px 'Montserrat', sans-serif;
+  letter-spacing: .1em;
+}
+
+.countdown-message, .music-note {
+  color: var(--muted);
+  font: 12px/1.6 'Montserrat', Arial, sans-serif;
+}
+
+.music-section {
+  margin: 28px auto 0;
+}
+
+.music-button {
+  margin-top: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: #fff;
+  background: var(--blue);
+  font: 500 13px 'Montserrat', Arial, sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.music-button:hover {
+  transform: translateY(-2px);
+  background: #2c5f77;
+}
+.music-button span { margin-right: 7px; }
+
+.closing {
+  margin: 37px 0 0;
+  color: var(--blue);
+  font: 400 clamp(48px, 10vw, 68px)/1.1 'Great Vibes', cursive;
+}
+.signature {
+  margin: 3px 0 0;
+  color: var(--gold);
+  font: 600 10px 'Montserrat', sans-serif;
+  letter-spacing: .3em;
+}
+
+@media (max-width: 480px) {
+  body { padding: 0; }
+  .invitation {
+    min-height: 100vh;
+    padding: 42px 20px 35px;
+    border: 0;
+    box-shadow: none;
+  }
+  .intro { margin-bottom: 38px; font-size: 15px; }
+  .event-date { gap: 7px; }
+  .date-side { font-size: 11px; }
+  .date-side strong { font-size: 9px; }
+  .date-day { font-size: 44px; }
+  .address { font-size: 13px; }
+  .count-box strong { font-size: 25px; }
+  .count-box span { font-size: 8px; }
+}
+
+
+/* ------------------------ UBICACION --------------------- */
+
+.maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    border: 1.5px solid #a88916;
+    border-radius: 8px;
+
+    color: #39738d;
+    background: rgba(255, 255, 255, 0.55);
+
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.maps-link:hover {
+    background: #a88916;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.location-icon {
+    font-size: 21px;
+}
+
+/* ------- IMAGEN DE LA UBICACION ---------- */
+
+.maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    border: 1.5px solid #a88916;
+    border-radius: 8px;
+
+    color: #39738d;
+    background: rgba(255, 255, 255, 0.55);
+
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.maps-link:hover {
+    background: #c4ba95;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Imagen del icono de ubicación */
+.location-image {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}

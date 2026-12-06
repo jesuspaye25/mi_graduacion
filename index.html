@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>Estás invitado | Mi graduación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="invitation">
+    <p class="topline">ESTÁS INVITADO A MI</p>
+
+    <!-- IMAGEN DE BIRRETE -->
+    <div class="cap-frame">
+      <img src="img/Birrete.png" alt="Birrete de graduación"
+        onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
+    </div>
+
+    <h1>Fiesta de graduación</h1>
+
+    
+    <p class="intro">Es un día muy especial para mí, y quiero compartirlo<br class="desktop-only">
+      con todos mis amigos y familiares</p>
+
+    <section class="event-date" aria-label="Fecha y hora del evento">
+      <div class="date-side">
+        <!-- <span class="date-label">SÁBADO</span> -->
+        <strong>SÁBADO</strong>
+      </div>
+      <div class="date-center">
+        <span class="date-day">12</span>
+        <strong>DICIEMBRE</strong>
+      </div>
+      <div class="date-side">
+        <!-- <span class="date-label"></span> -->
+        <strong>10:00pm</strong>
+      </div>
+    </section>
+
+    <p class="address">MZ. E7 LT. 10 SECTOR 1 DE MAYO
+      PAMPLONA ALTA</p>
+      <!-- <a class="maps-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps?q=-12.1391944,-76.9582778">
+        VER UBICACIÓN EN GOOGLE MAPS
+      </a> -->
+
+      <!-- Ubicación -->
+      <!-- <a class="maps-link"
+        href="https://www.google.com/maps?q=-12.1391944,-76.9582778"
+        target="_blank"
+        rel="noopener noreferrer">
+          <span class="location-icon">📍</span>
+          <span>VER UBICACIÓN EN GOOGLE MAPS</span>
+      </a> -->
+
+<a class="maps-link"
+   href="https://www.google.com/maps?q=-12.1391944,-76.9582778"
+   target="_blank"
+   rel="noopener noreferrer">
+
+    <img src="img/ubicacion_logo.jpg"
+         alt="Ubicación"
+         class="location-image">
+
+    <span>VER UBICACIÓN EN GOOGLE MAPS</span>
+
+</a>
+
+    <section class="countdown-section">
+      <p class="section-kicker">FALTA MUY POCO PARA CELEBRAR</p>
+      <div class="countdown" aria-label="Cuenta regresiva">
+        <div class="count-box"><strong id="days">--</strong><span>DÍAS</span></div>
+        <div class="count-box"><strong id="hours">--</strong><span>HORAS</span></div>
+        <div class="count-box"><strong id="minutes">--</strong><span>MIN</span></div>
+        <div class="count-box"><strong id="seconds">--</strong><span>SEG</span></div>
+      </div>
+      <p id="countdown-message" class="countdown-message">
+        La cuenta regresiva se activará cuando confirme la fecha y hora.
+      </p>
+    </section>
+
+    <section class="music-section">
+
+      <p class="section-kicker">UN MOMENTO PARA RECORDAR</p>
+
+      <!-- <button id="music-button" class="music-button" type="button">
+        <span id="music-icon">▶</span> Escuchar música
+      </button>
+
+      <audio id="background-music" src="assets/Yiruma_River_Flows_in_You.mp3" preload="none" loop></audio> -->
+
+
+
+
+      <button id="music-button" class="music-button" type="button">
+  <span id="music-icon">▶</span>
+  <span id="music-text">Escuchar música</span>
+</button>
+
+<audio
+  id="background-music"
+  src="assets/Yiruma_River_Flows_in_You.mp3"
+  preload="auto"
+  loop>
+</audio> 
+
+      <!-- <p class="music-note">Presiona el botón para reproducir o pausar la música.</p> -->
+    </section>
+
+    <p class="closing">¡Te espero!</p>
+    <p class="signature">JESÚS PAYÉ</p>
+  </main>
+
+  <script>
+    // Cuando tengas fecha y hora, reemplaza el valor vacío.
+    // Formato: AAAA-MM-DDTHH:MM:SS-05:00 (hora de Perú).
+    // Ejemplo ilustrativo: "2026-12-12T22:00:00-05:00"
+    const EVENT_DATE = "2026-12-12T22:00:00-05:00";
+
+    const byId = (id) => document.getElementById(id);
+
+    function updateCountdown() {
+      if (!EVENT_DATE) {
+        byId("countdown-message").textContent =
+          "La cuenta regresiva se activará cuando confirme la fecha y hora.";
+        return;
+      }
+
+      const target = new Date(EVENT_DATE).getTime();
+      if (Number.isNaN(target)) {
+        byId("countdown-message").textContent = "Verifica el formato de la fecha del evento.";
+        return;
+      }
+
+      const remaining = target - Date.now();
+      if (remaining <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => byId(id).textContent = "00");
+        byId("countdown-message").textContent = "¡Llegó el gran día! ¡Te espero!";
+        return;
+      }
+
+      byId("days").textContent = String(Math.floor(remaining / 86400000)).padStart(2, "0");
+      byId("hours").textContent = String(Math.floor(remaining / 3600000) % 24).padStart(2, "0");
+      byId("minutes").textContent = String(Math.floor(remaining / 60000) % 60).padStart(2, "0");
+      byId("seconds").textContent = String(Math.floor(remaining / 1000) % 60).padStart(2, "0");
+      byId("countdown-message").textContent = "Cada segundo nos acerca a este día tan especial.";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // const audio = byId("background-music");
+    // const musicButton = byId("music-button");
+    // musicButton.addEventListener("click", async () => {
+    //   if (audio.paused) {
+    //     try {
+    //       await audio.play();
+    //       byId("music-icon").textContent = "Ⅱ";
+    //       musicButton.lastChild.textContent = " Pausar música";
+    //     } catch (error) {
+    //       byId("countdown-message").textContent =
+    //         "Agrega tu archivo musica-instrumental.mp3 en la carpeta assets para escuchar música.";
+    //     }
+    //   } else {
+    //     audio.pause();
+    //     byId("music-icon").textContent = "▶";
+    //     musicButton.lastChild.textContent = " Escuchar música";
+    //   }
+    // });
+
+
+      //---------------NUEVO CODIGO ------------------
+
+
+// --------------- CONTROL DE MÚSICA ------------------
+
+const audio = byId("background-music");
+const musicButton = byId("music-button");
+const musicIcon = byId("music-icon");
+const musicText = byId("music-text");
+
+// Actualizar el botón según el estado de la música
+function updateMusicButton(playing) {
+  musicIcon.textContent = playing ? "Ⅱ" : "▶";
+  musicText.textContent = playing
+    ? "Pausar música"
+    : "Escuchar música";
+
+  musicButton.setAttribute("aria-pressed", String(playing));
+}
+
+// Intentar reproducir automáticamente al entrar
+async function startMusic() {
+  try {
+    await audio.play();
+    updateMusicButton(true);
+  } catch (error) {
+    updateMusicButton(false);
+    console.log("El navegador requiere que el usuario interactúe.");
+  }
+}
+
+// Intentar reproducción automática
+startMusic();
+
+// Reproducir o pausar al presionar el botón
+musicButton.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      updateMusicButton(true);
+    } catch (error) {
+      console.log("No se pudo reproducir la música.");
+    }
+  } else {
+    audio.pause();
+    updateMusicButton(false);
+  }
+});
+
+// Sincronizar el botón con el audio
+audio.addEventListener("play", () => updateMusicButton(true));
+audio.addEventListener("pause", () => updateMusicButton(false));
+
+
+    
+  </script>
+</body>
+</html>

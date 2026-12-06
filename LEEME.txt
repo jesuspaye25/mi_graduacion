@@ -1,0 +1,33 @@
+INVITACIÓN DE GRADUACIÓN — JESÚS PAYE
+
+ARCHIVOS:
+- index.html: estructura, Google Maps, cuenta regresiva y control de música.
+- styles.css: diseño, colores y tipografías.
+- assets/: archivos que debes agregar.
+
+PARA AGREGAR EL BIRRETE:
+Guarda la imagen del birrete como:
+assets/birrete.png
+
+PARA AGREGAR MÚSICA:
+Guarda un audio instrumental MP3 con este nombre:
+assets/musica-instrumental.mp3
+El invitado tendrá que tocar "Escuchar música" para iniciar la reproducción.
+
+PARA ACTIVAR LA CUENTA REGRESIVA:
+En index.html busca:
+const EVENT_DATE = "";
+Y coloca la fecha y hora real, por ejemplo:
+const EVENT_DATE = "2026-12-12T22:00:00-05:00";
+El ejemplo es solo ilustrativo. Usa la fecha definitiva en hora de Perú.
+
+UBICACIÓN:
+El botón abre una búsqueda de Google Maps con:
+MZ. E7 LT. 10, Sector 1 de Mayo, Pamplona Alta, Lima, Perú.
+Comprueba que el pin sea el correcto antes de compartir la invitación.
+
+VISTA PREVIA:
+Abre index.html en Chrome. Para compartirla por internet, sube index.html,
+styles.css y la carpeta assets a GitHub y publica el repositorio con GitHub Pages.
+Las fuentes Great Vibes, Playfair Display y Montserrat se cargan desde Google Fonts;
+para verlas se necesita conexión a internet.
