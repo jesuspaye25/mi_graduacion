@@ -1,0 +1,781 @@
+
+/* ==========================================
+   PORTADA DE GRADUACIÓN
+   JESÚS B. PAYE JUAREZ
+   DISEÑO ELEGANTE - 2026
+========================================== */
+
+
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: 'Montserrat', sans-serif;
+
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #f8f3e7 0%,
+      #eee6d5 48%,
+      #d8c9a9 100%
+    );
+
+  color: #25252a;
+}
+
+
+/* ==========================================
+   2. PANTALLA PRINCIPAL
+========================================== */
+
+.cover {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 45px 18px;
+
+  isolation: isolate;
+
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   3. LUZ DORADA DEL FONDO
+========================================== */
+
+.cover::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(255,255,255,.75),
+      transparent 53%
+    ),
+    radial-gradient(
+      ellipse at 5% 10%,
+      rgba(191,157,91,.24),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 95% 12%,
+      rgba(191,157,91,.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(173,143,88,.19),
+      transparent 40%
+    );
+}
+
+
+/* ==========================================
+   4. ADORNOS BOTÁNICOS
+========================================== */
+
+.botanical-decoration {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  overflow: hidden;
+
+  color: rgba(171,135,65,.48);
+}
+
+.leaves {
+  position: absolute;
+
+  width: clamp(160px, 29vw, 340px);
+
+  height: auto;
+
+  opacity: .75;
+
+  filter: drop-shadow(
+    0 2px 2px rgba(255,255,255,.25)
+  );
+}
+
+
+/* ESQUINA SUPERIOR IZQUIERDA */
+
+.leaves-top-left {
+  top: -45px;
+  left: -35px;
+
+  transform: rotate(-7deg);
+}
+
+
+/* ESQUINA SUPERIOR DERECHA */
+
+.leaves-top-right {
+  top: -45px;
+  right: -35px;
+
+  transform: rotate(7deg);
+}
+
+
+/* ESQUINA INFERIOR IZQUIERDA */
+
+.leaves-bottom-left {
+  bottom: -60px;
+  left: -35px;
+
+  transform: rotate(4deg);
+}
+
+
+/* ESQUINA INFERIOR DERECHA */
+
+.leaves-bottom-right {
+  bottom: -60px;
+  right: -35px;
+
+  transform: rotate(-4deg);
+}
+
+
+/* ==========================================
+   5. LÍNEAS ORNAMENTALES DORADAS
+========================================== */
+
+.gold-curve {
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  border: 1px solid rgba(192,154,75,.35);
+
+  border-radius: 50%;
+}
+
+.curve-top {
+  top: -285px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 650px;
+  height: 350px;
+}
+
+.curve-bottom {
+  bottom: -320px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 700px;
+  height: 400px;
+}
+
+
+/* ==========================================
+   6. CONTENIDO CENTRAL
+========================================== */
+
+.cover-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 650px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==========================================
+   7. BOTÓN DEL SOBRE
+========================================== */
+
+.envelope-button {
+  position: relative;
+
+  display: block;
+
+  width: min(82vw, 500px);
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  outline: none;
+
+  filter: drop-shadow(
+    0 20px 20px rgba(30,26,17,.24)
+  );
+
+  transition:
+    transform .4s ease,
+    filter .4s ease;
+}
+
+.envelope-button:hover {
+  transform: translateY(-5px);
+
+  filter: drop-shadow(
+    0 25px 24px rgba(30,26,17,.30)
+  );
+}
+
+.envelope-button:active {
+  transform: scale(.985);
+}
+
+
+/* ==========================================
+   8. CUERPO DEL SOBRE
+========================================== */
+
+.envelope {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: .76;
+
+  background: #11182f;
+
+  overflow: hidden;
+
+  clip-path: polygon(
+    30% 0,
+    100% 9%,
+    100% 100%,
+    0 88%
+  );
+
+  isolation: isolate;
+}
+
+
+/* ==========================================
+   9. PANEL PRINCIPAL IZQUIERDO
+========================================== */
+
+.envelope-main {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      130deg,
+      #10172e 0%,
+      #151d38 55%,
+      #11182f 100%
+    );
+
+  clip-path: polygon(
+    30% 0,
+    72% 2%,
+    72% 96%,
+    0 88%
+  );
+
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   10. TEXTURA DE CARTULINA
+========================================== */
+
+.paper-texture {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: .22;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(255,255,255,.025) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(255,255,255,.018) 1px,
+      transparent 2px,
+      transparent 5px
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   11. PANEL DERECHO SUPERPUESTO
+========================================== */
+
+.envelope-flap {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      110deg,
+      #222c49 0%,
+      #1d2744 45%,
+      #17203a 100%
+    );
+
+  clip-path: polygon(
+    68% 2%,
+    100% 9%,
+    100% 100%,
+    72% 96%
+  );
+
+  filter: drop-shadow(
+    -7px 2px 6px rgba(0,0,0,.48)
+  );
+
+  overflow: hidden;
+}
+
+
+/* TEXTURA DEL PANEL DERECHO */
+
+.flap-texture {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: .19;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(255,255,255,.04) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+
+}
+
+
+/* ==========================================
+   12. RELIEVE DE LA ABERTURA
+========================================== */
+
+.flap-seam {
+  position: absolute;
+
+  z-index: 3;
+
+  top: 2%;
+
+  left: 68%;
+
+  width: 1.5px;
+
+  height: 94%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.30),
+    rgba(0,0,0,.38) 45%,
+    rgba(255,255,255,.12)
+  );
+
+  box-shadow:
+    2px 0 4px rgba(0,0,0,.20),
+    -2px 0 3px rgba(255,255,255,.08);
+}
+
+
+/* ==========================================
+   13. FRANJA BLANCA DEL NOMBRE
+========================================== */
+
+.name-strip {
+  position: absolute;
+
+  z-index: 4;
+
+  top: 11%;
+
+  right: 5%;
+
+  width: 10%;
+
+  height: 86%;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e9e4da 0%,
+      #fffdf7 35%,
+      #f5f0e7 100%
+    );
+
+  box-shadow:
+    2px 3px 8px rgba(0,0,0,.25),
+    inset 1px 0 2px rgba(255,255,255,.9);
+
+  border-left: 1px solid rgba(190,172,135,.35);
+  border-right: 1px solid rgba(190,172,135,.25);
+}
+
+.name-strip span {
+  writing-mode: vertical-rl;
+
+  text-orientation: upright;
+
+  color: #25232a;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(9px, 2.2vw, 13px);
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   14. BIRRETE DORADO
+========================================== */
+
+.graduation-decoration {
+  position: absolute;
+
+  left: 9%;
+
+  bottom: 10%;
+
+  width: 43%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 2px;
+
+  z-index: 2;
+}
+
+.graduation-cap {
+  display: block;
+
+  width: 100%;
+
+  max-width: 155px;
+
+  height: auto;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(2px 4px 3px rgba(0,0,0,.42))
+    drop-shadow(0 0 2px rgba(255,225,155,.25));
+}
+
+.graduation-year {
+  color: #d9bd70;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(7px, 1.8vw, 10px);
+
+  font-weight: 600;
+
+  letter-spacing: 1.5px;
+
+  text-shadow:
+    0 1px 2px rgba(0,0,0,.8);
+}
+
+
+/* ==========================================
+   15. TEXTO INFERIOR
+========================================== */
+
+.cover-text {
+  width: 100%;
+
+  margin-top: 30px;
+
+  text-align: center;
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.cover-text h1 {
+  margin: 0;
+
+  color: #aa8539;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: clamp(32px, 6.5vw, 49px);
+
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  text-shadow:
+    0 1px 1px rgba(255,255,255,.7),
+    0 2px 5px rgba(155,120,49,.12);
+}
+
+
+/* SUBTÍTULO */
+
+.cover-text p {
+  margin: 10px 0 18px;
+
+  color: #777367;
+
+  font-family: 'Montserrat', sans-serif;
+
+  font-size: clamp(9px, 2vw, 12px);
+
+  font-weight: 500;
+
+  letter-spacing: clamp(2px, .55vw, 4px);
+}
+
+
+/* ==========================================
+   16. ADORNO INFERIOR
+========================================== */
+
+.cover-ornament {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 17px;
+}
+
+.cover-ornament span {
+  display: block;
+
+  width: 70px;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #bd9a4a
+  );
+}
+
+.cover-ornament span:last-child {
+  background: linear-gradient(
+    90deg,
+    #bd9a4a,
+    transparent
+  );
+}
+
+.cover-ornament svg {
+  width: 40px;
+
+  height: 34px;
+
+  filter: drop-shadow(
+    0 2px 2px rgba(120,90,30,.15)
+  );
+}
+
+
+/* ==========================================
+   17. RESPONSIVE - TABLETS
+========================================== */
+
+@media (max-width: 768px) {
+
+  .cover {
+    padding: 35px 15px;
+  }
+
+  .envelope-button {
+    width: min(84vw, 440px);
+  }
+
+  .cover-text {
+    margin-top: 27px;
+  }
+
+  .leaves {
+    width: 230px;
+  }
+
+}
+
+
+/* ==========================================
+   18. RESPONSIVE - CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+  .cover {
+    padding: 25px 12px;
+  }
+
+  .envelope-button {
+    width: min(88vw, 370px);
+  }
+
+  .cover-text {
+    margin-top: 25px;
+  }
+
+  .cover-text h1 {
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .cover-text p {
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    margin-top: 8px;
+  }
+
+  .cover-ornament {
+    gap: 12px;
+  }
+
+  .cover-ornament span {
+    width: 55px;
+  }
+
+  .leaves {
+    width: 175px;
+
+    opacity: .65;
+  }
+
+  .leaves-top-left,
+  .leaves-top-right {
+    top: -20px;
+  }
+
+  .leaves-bottom-left,
+  .leaves-bottom-right {
+    bottom: -35px;
+  }
+
+}
+
+
+/* ==========================================
+   19. CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 360px) {
+
+  .envelope-button {
+    width: 90vw;
+  }
+
+  .cover-text h1 {
+    font-size: 28px;
+  }
+
+  .cover-text p {
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .graduation-year {
+    font-size: 7px;
+  }
+
+}
+
+
+/* ==========================================
+   20. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+}

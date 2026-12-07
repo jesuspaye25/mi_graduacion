@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap');
 
+
+
 :root {
   --paper: #f8f7f2;
   --ink: #171717;
@@ -136,8 +138,8 @@ h1 {
 .maps-link:hover { color: #a92b2b; }
 
 .countdown-section {
-  margin: 43px auto 0;
-  padding-top: 25px;
+  margin: 5px auto 0;  /*margin: 43px auto 0;*/
+  padding-top: 15px;    /* padding-top: 25px;*/
   border-top: 1px solid rgba(168,137,22,.45);
 }
 
@@ -303,4 +305,100 @@ h1 {
     width: 22px;
     height: 22px;
     object-fit: contain;
+}
+
+/* PADRINOS DE GRADUACIÓN --------------------------------------------- */
+
+/* -------- PADRINOS DE GRADUACIÓN -------- */
+
+
+.godparents-section {
+    margin: 38px auto 0;
+    padding: 25px 10px;
+    border-top: 1px solid rgba(232, 188, 29, 0.45);
+    border-bottom: none;
+}
+
+
+.godparents-title {
+    margin: 12px 0 15px;
+    color: var(--gold);
+    font: 400 45px/1.2 'Great Vibes', cursive;
+}
+
+.godparents-label {
+    color: var(--blue);
+    font: 600 10px 'Montserrat', sans-serif;
+    letter-spacing: .18em;
+}
+
+.godparents-names {
+    margin: 20px auto;
+}
+
+/* Nombre y color de letras de los padrinos */
+
+.godparents-names p {
+    margin: 13px 0;
+    color: black;
+    font: italic 600 18px 'Playfair Display', serif;
+    letter-spacing: 0.2px;
+}
+
+.godparents-message {
+    max-width: 400px;
+    margin: 15px auto ;
+    color: var(--muted);
+    font: italic 12px/1.7 'Montserrat', sans-serif;
+}
+
+
+/* ===================================
+   CONEXIÓN CON PORTADA EXTERNA
+=================================== */
+
+.graduation-cover-frame {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+  z-index: 99999;
+
+  background: #f8f7f2;
+}
+
+/* Animación al retirar la portada */
+
+.graduation-cover-frame.cover-disappear {
+  animation: removeGraduationCover .9s ease forwards;
+}
+
+@keyframes removeGraduationCover {
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+    visibility: hidden;
+  }
+}
+
+/* Aparición de la invitación */
+
+.invitation-revealed .invitation {
+  animation: showGraduationInvitation .9s ease both;
+}
+
+@keyframes showGraduationInvitation {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

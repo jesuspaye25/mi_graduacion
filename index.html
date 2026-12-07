@@ -1,13 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6f1">
-  <title>Estás invitado | Mi graduación</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>Estás invitado | Mi graduación</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+ 
+
 <body>
+
+    <!-- PORTADA DEL SOBRE DE GRADUACIÓN -------------------------------------->
+  <iframe
+    id="graduation-cover"
+    src="portada.html"
+    title="Portada de mi invitación de graduación"
+    class="graduation-cover-frame">
+  </iframe>
+
+
+
   <main class="invitation">
     <p class="topline">ESTÁS INVITADO A MI</p>
 
@@ -19,54 +34,67 @@
 
     <h1>Fiesta de graduación</h1>
 
-    
     <p class="intro">Es un día muy especial para mí, y quiero compartirlo<br class="desktop-only">
       con todos mis amigos y familiares</p>
 
     <section class="event-date" aria-label="Fecha y hora del evento">
+
       <div class="date-side">
         <!-- <span class="date-label">SÁBADO</span> -->
         <strong>SÁBADO</strong>
       </div>
+
       <div class="date-center">
         <span class="date-day">12</span>
         <strong>DICIEMBRE</strong>
       </div>
+
       <div class="date-side">
         <!-- <span class="date-label"></span> -->
         <strong>10:00pm</strong>
       </div>
+
     </section>
 
     <p class="address">MZ. E7 LT. 10 SECTOR 1 DE MAYO
       PAMPLONA ALTA</p>
-      <!-- <a class="maps-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps?q=-12.1391944,-76.9582778">
-        VER UBICACIÓN EN GOOGLE MAPS
-      </a> -->
+     
 
-      <!-- Ubicación -->
-      <!-- <a class="maps-link"
-        href="https://www.google.com/maps?q=-12.1391944,-76.9582778"
-        target="_blank"
-        rel="noopener noreferrer">
-          <span class="location-icon">📍</span>
-          <span>VER UBICACIÓN EN GOOGLE MAPS</span>
-      </a> -->
+    <a class="maps-link"
+      href="https://www.google.com/maps?q=-12.1391944,-76.9582778"
+      target="_blank"
+      rel="noopener noreferrer">
 
-<a class="maps-link"
-   href="https://www.google.com/maps?q=-12.1391944,-76.9582778"
-   target="_blank"
-   rel="noopener noreferrer">
+        <img src="img/ubicacion_logo.jpg"
+            alt="Ubicación"
+            class="location-image">
 
-    <img src="img/ubicacion_logo.jpg"
-         alt="Ubicación"
-         class="location-image">
+        <span>VER UBICACIÓN EN GOOGLE MAPS</span>
+    </a>
 
-    <span>VER UBICACIÓN EN GOOGLE MAPS</span>
 
-</a>
 
+    <!-- PADRINOS DE GRADUACIÓN ----------------------------------------------------------->
+    <section class="godparents-section">
+
+      <!-- <p class="section-kicker">CON GRATITUD Y CARIÑO</p> -->
+
+      <h2 class="godparents-title">Mis padrinos</h2>
+
+      <p class="godparents-label">PADRINOS DE GRADUACIÓN</p>
+
+      <div class="godparents-names">
+        <p >Amelia Mendoza</p>
+        <p>Cesar Ascarate</p>
+      </div>
+
+      <p class="godparents-message">
+        Gracias por acompañarme y ser parte de este momento tan especial.
+      </p>
+
+    </section>
+
+    
     <section class="countdown-section">
       <p class="section-kicker">FALTA MUY POCO PARA CELEBRAR</p>
       <div class="countdown" aria-label="Cuenta regresiva">
@@ -226,5 +254,75 @@ audio.addEventListener("pause", () => updateMusicButton(false));
 
     
   </script>
+
+
+ <script>
+  window.addEventListener("message", function(event) {
+
+    if (event.origin !== window.location.origin) return;
+
+    if (event.data?.type === "OPEN_GRADUATION_INVITATION") {
+
+      const cover = document.getElementById("graduation-cover");
+
+      cover.classList.add("cover-disappear");
+
+      document.body.classList.add("invitation-revealed");
+
+      setTimeout(() => {
+        cover.remove();
+      }, 900);
+
+    }
+
+  });
+</script>
+
+
+<script>
+
+  const portada = document.getElementById("portadaFrame");
+  const invitacion = document.getElementById("invitacion");
+
+  let invitacionAbierta = false;
+
+  // Abrir la invitación
+  window.addEventListener("message", (event) => {
+
+    if (event.origin !== window.location.origin) return;
+
+    if (event.data?.type === "OPEN_GRADUATION_INVITATION") {
+
+      if (invitacionAbierta) return;
+
+      invitacionAbierta = true;
+
+      // Crear un paso en el historial del navegador
+      history.pushState(
+        { pantalla: "invitacion" },
+        "",
+        "#invitacion"
+      );
+
+      portada.style.display = "none";
+      invitacion.style.display = "block";
+
+    }
+
+  });
+
+  // Botón atrás del celular o navegador
+  window.addEventListener("popstate", () => {
+
+    invitacionAbierta = false;
+
+    invitacion.style.display = "none";
+    portada.style.display = "block";
+
+  });
+
+</script>
+
+
 </body>
 </html>
