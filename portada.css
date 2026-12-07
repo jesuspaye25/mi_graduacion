@@ -544,7 +544,7 @@ body {
 }
 
 .graduation-year {
-  color: #d9bd70;
+  color: #d9bd70; /* COLOR DORADO  -->  color: #d9bd70;   <-- */
 
   font-family: 'Playfair Display', serif;
 
